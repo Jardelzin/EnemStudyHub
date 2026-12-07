@@ -1,1 +1,20 @@
-spring.application.name=backend
+spring:
+  application:
+    name: enem-study-hub
+
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:enem_study_hub}
+    username: ${POSTGRES_USER:enem_user}
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
